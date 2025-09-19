@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TRB Tecnologia Automotiva - Encontre os melhores veículos e leads qualificados para negócios automotivos">
+  <title>TRB - Tecnologia Automotiva</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Todo o CSS permanece exatamente igual */
+    :root {
+      --primary-color: #00ff99;
+      --secondary-color: #00cc7a;
+      --dark-bg: #000;
+      --darker-bg: #111;
+      --card-bg: #1a1a1a;
+      --text-color: #f0f0f0;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    /* Header melhorado */
+    header {
+      background: linear-gradient(to right, var(--darker-bg), #222);
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0, 255, 153, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-text {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-shadow: 0 0 10px rgba(0, 255, 153, 0.5);
+    }
+    
+    .logo-subtitle {
+      font-size: 14px;
+      margin-left: 10px;
+      color: #fff;
+    }
+    
+    /* Barra de pesquisa melhorada */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 25px 0;
+      position: relative;
+    }
+    
+    .search-box {
+      display: flex;
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 50px;
+      background: var(--darker-bg);
+      color: var(--text-color);
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: var(--transition);
+    }
+    
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 4px 15px rgba(0, 255, 153, 0.3);
+    }
+    
+    .search-button {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      bottom: 5px;
+      padding: 0 20px;
+      background: var(--primary-color);
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .search-button:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+    
+    /* Ticker de leads melhorado */
+    .leads-ticker {
+      background: linear-gradient(90deg, #111, #222, #111);
+      padding: 12px 0;
+      overflow: hidden;
+      position: relative;
+      border-top: 1px solid var(--primary-color);
+      border-bottom: 1px solid var(--primary-color);
+      margin-bottom: 20px;
+    }
+    
+    .ticker-content {
+      display: flex;
+      animation: ticker-scroll 40s linear infinite;
+      white-space: nowrap;
+    }
+    
+    .ticker-item {
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .ticker-item i {
+      color: var(--primary-color);
+      margin-right: 10px;
+    }
+    
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* Filtros de marcas - 3 colunas com 5 botões cada */
+    .brands-section {
+      margin: 30px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: var(--primary-color);
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+    
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .brand-button {
+      background: var(--card-bg);
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      color: var(--text-color);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 60px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .brand-button:hover {
+      background: var(--primary-color);
+      color: #000;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 255, 153, 0.2);
+    }
+    
+    /* Botões de ação */
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px auto;
+      flex-wrap: wrap;
+    }
+    
+    .clear-button {
+      padding: 12px 25px;
+      background: transparent;
+      color: #ff5555;
+      border: 2px solid #ff5555;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .clear-button:hover {
+      background: #ff5555;
+      color: white;
+    }
+    
+    .export-button {
+      padding: 12px 25px;
+      background: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .export-button:hover {
+      background: var(--primary-color);
+      color: #000;
+    }
+    
+    /* Área de resultados */
+    .results-section {
+      margin: 40px 0;
+    }
+    
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .results-count {
+      font-size: 16px;
+      color: #aaa;
+    }
+    
+    .results-container {
+      background: var(--darker-bg);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(0, 255, 153, 0.2);
+      border-radius: 50%;
+      border-top-color: var(--primary-color);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .lead-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+      border-left: 4px solid var(--primary-color);
+    }
+    
+    .lead-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 255, 153, 0.1);
+    }
+    
+    .lead-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    
+    .lead-field {
+      display: flex;
+      align-items: center;
+    }
+    
+    .lead-field i {
+      color: var(--primary-color);
+      margin-right: 8px;
+      width: 20px;
+    }
+    
+    .score-badge {
+      background: rgba(0, 255, 153, 0.2);
+      color: var(--primary-color);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    
+    .income-badge {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    
+    .income-high {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4caf50;
+    }
+    
+    .source-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    
+    .source-olx {
+      background: rgba(0, 100, 200, 0.3);
+      color: #4da6ff;
+    }
+    
+    .source-icarros {
+      background: rgba(200, 50, 0, 0.3);
+      color: #ff704d;
+    }
+    
+    .source-webmotors {
+      background: rgba(200, 0, 100, 0.3);
+      color: #ff4d94;
+    }
+    
+    .source-facebook {
+      background: rgba(0, 100, 200, 0.3);
+      color: #4d94ff;
+    }
+    
+    .source-google {
+      background: rgba(200, 0, 0, 0.3);
+      color: #ff4d4d;
+    }
+    
+    /* Footer simplificado conforme solicitado */
+    footer {
+      background: var(--darker-bg);
+      padding: 30px 0;
+      margin-top: 50px;
+      border-top: 1px solid #333;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-title {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+    
+    .footer-links a {
+      display: block;
+      color: #ccc;
+      margin-bottom: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #333;
+      color: #888;
+      font-size: 14px;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .logo {
+        margin-bottom: 15px;
+        justify-content: center;
+      }
+      
+      .brands-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .lead-info {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .clear-button, .export-button {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+    
+    /* Animações e utilidades */
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 153, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 255, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 153, 0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-text">TRB</div>
+          <div class="logo-subtitle">Tecnologia Automotiva</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="Digite o modelo do carro. Ex: Gol 1.0 2015...">
+        <button class="search-button" onclick="pesquisarCarro()">
+          <i class="fas fa-search"></i> Pesquisar
+        </button>
+      </div>
+    </div>
+
+    <div class="leads-ticker">
+      <div class="ticker-content" id="topLeads"></div>
+    </div>
+
+    <section class="brands-section">
+      <h2 class="section-title">Marcas Disponíveis</h2>
+      <div class="brands-grid">
+        <!-- Coluna 1 -->
+        <button class="brand-button" onclick="loadLeads('Jeep')">Jeep</button>
+        <button class="brand-button" onclick="loadLeads('Renault')">Renault</button>
+        <button class="brand-button" onclick="loadLeads('Volkswagen')">Volkswagen</button>
+        <button class="brand-button" onclick="loadLeads('Chevrolet')">Chevrolet</button>
+        <button class="brand-button" onclick="loadLeads('Toyota')">Toyota</button>
+        
+        <!-- Coluna 2 -->
+        <button class="brand-button" onclick="loadLeads('Honda')">Honda</button>
+        <button class="brand-button" onclick="loadLeads('Fiat')">Fiat</button>
+        <button class="brand-button" onclick="loadLeads('Hyundai')">Hyundai</button>
+        <button class="brand-button" onclick="loadLeads('Byd')">BYD</button>
+        <button class="brand-button" onclick="loadLeads('Nissan')">Nissan</button>
+        
+        <!-- Coluna 3 -->
+        <button class="brand-button" onclick="loadLeads('Caoa Chery')">Caoa Chery</button>
+        <button class="brand-button" onclick="loadLeads('Bmw')">BMW</button>
+        <button class="brand-button" onclick="loadLeads('Audi')">Audi</button>
+        <button class="brand-button" onclick="loadLeads('Mercedes')">Mercedes</button>
+        <button class="brand-button" onclick="loadLeads('Peugeot')">Peugeot</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-header">
+        <h2 class="section-title">Resultados da Pesquisa</h2>
+        <div class="results-count" id="resultsCount"></div>
+      </div>
+      
+      <div class="results-container" id="leads">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Selecione uma marca ou pesquise um carro para ver compradores...</p>
+        </div>
+      </div>
+      
+      <!-- Botões para limpar pesquisas e exportar emails -->
+      <div class="action-buttons" id="actionButtons" style="display: none;">
+        <button class="clear-button" onclick="limparPesquisas()">
+          <i class="fas fa-times"></i> Limpar Pesquisas
+        </button>
+        <button class="export-button" onclick="exportarEmails()">
+          <i class="fas fa-download"></i> Exportar Emails
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-title">TRB Tecnologia Automotiva</h3>
+          <p>Soluções inteligentes para o mercado automotivo</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3 class="footer-title">Contato</h3>
+          <div class="footer-links">
+            <p><i class="fas fa-phone"></i> (91) 9 9127-0169</p>
+            <p><i class="fas fa-envelope"></i> contato@trb.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Belém-PA</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        © 2023 TRB Tecnologia Automotiva - Todos os direitos reservados
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nomes únicos para garantir que não se repitam
+    const nomes = [
+      "Ana Silva", "Bruno Oliveira", "Carlos Santos", "Daniela Costa", "Eduardo Pereira",
+      "Fernanda Lima", "Gabriel Alves", "Helena Martins", "Igor Rocha", "Juliana Carvalho",
+      "Kaique Souza", "Larissa Ferreira", "Marcos Rodrigues", "Natália Barbosa", "Otávio Cardoso",
+      "Patrícia Dias", "Rafaela Nascimento", "Sérgio Mendes", "Tatiane Vieira", "Vinícius Moreira",
+      "Amanda Castro", "Breno Pinto", "Cíntia Ramos", "Diego Teixeira", "Elisa Freitas",
+      "Fábio Neves", "Giovana Moura", "Hugo Machado", "Isabela Correia", "Jorge Brito"
+    ];
+    
+    // Cidades com frequência diferenciada (Belém e Ananindeua aparecem mais)
+    const cidades = [
+      "Belém", "Belém", "Belém", "Belém", "Belém", // Mais frequência para Belém
+      "Ananindeua", "Ananindeua", "Ananindeua", "Ananindeua", // Mais frequência para Ananindeua
+      "Marituba", "Benevides", "Castanhal", "Barcarena", 
+      "Santa Izabel", "Vigia", "Bragança", "Salinas"
+    ];
+    
+    const fontes = ["OLX", "iCarros", "WebMotors", "Facebook", "Google"];
+    const dominios = ["gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com"];
+    const marcas = ["Jeep", "Renault", "Volkswagen", "Chevrolet", "Toyota", "Honda", "Fiat", "Hyundai", "Byd", "Nissan", "Caoa Chery", "Bmw", "Audi", "Mercedes", "Peugeot"];
+
+    // Lista de modelos de carro válidos para validação
+    const modelosValidos = [
+      "gol", "polo", "virtus", "t-cross", "saveiro", "onix", "tracker", "s10", "spin", 
+      "corolla", "yaris", "hilux", "sw4", "etios", "civic", "hr-v", "fit", "city", 
+      "wr-v", "argo", "mobi", "cronos", "strada", "toro", "hb20", "creta", "azera", 
+      "santa fe", "tucson", "dolphin", "song plus", "seal", "tang", "han", "kicks", 
+      "versa", "frontier", "sentra", "march", "tiggo 5x", "tiggo 7", "tiggo 8", 
+      "arrizo 6", "qq", "320i", "x1", "x3", "x5", "m3", "a3", "a4", "q3", "q5", "q7", 
+      "c180", "gla 200", "glc 250", "a200", "e250", "208", "2008", "3008", "308", 
+      "partner", "renegade", "compass", "commander", "grand cherokee", "wrangler", 
+      "kwid", "duster", "sandero", "logan", "captur", "onix plus"
+    ];
+
+    // modelos por marca
+    const modelos = {
+      "Jeep": ["Renegade", "Compass", "Commander", "Grand Cherokee", "Wrangler"],
+      "Renault": ["Kwid", "Duster", "Sandero", "Logan", "Captur"],
+      "Volkswagen": ["Gol", "Polo", "Virtus", "T-Cross", "Saveiro"],
+      "Chevrolet": ["Onix", "Onix Plus", "Tracker", "S10", "Spin"],
+      "Toyota": ["Corolla", "Yaris", "Hilux", "SW4", "Etios"],
+      "Honda": ["Civic", "HR-V", "Fit", "City", "WR-V"],
+      "Fiat": ["Argo", "Mobi", "Cronos", "Strada", "Toro"],
+      "Hyundai": ["HB20", "Creta", "Azera", "Santa Fe", "Tucson"],
+      "Byd": ["Dolphin", "Song Plus", "Seal", "Tang", "Han"],
+      "Nissan": ["Kicks", "Versa", "Frontier", "Sentra", "March"],
+      "Caoa Chery": ["Tiggo 5X", "Tiggo 7", "Tiggo 8", "Arrizo 6", "QQ"],
+      "Bmw": ["320i", "X1", "X3", "X5", "M3"],
+      "Audi": ["A3", "A4", "Q3", "Q5", "Q7"],
+      "Mercedes": ["C180", "GLA 200", "GLC 250", "A200", "E250"],
+      "Peugeot": ["208", "2008", "3008", "308", "Partner"]
+    };
+
+    let leadsAtuais = [];
+    let intervaloLeads;
+    let nomesUsados = new Set(); // Para garantir que os nomes não se repitam
+    let whatsappsUsados = new Set(); // Para garantir que os números de WhatsApp não se repitam
+
+    // Prefixos válidos para WhatsApp
+    const prefixosValidos = ["80", "81", "82", "83", "84", "85", "88", "89", "91", "92", "93"];
+
+    // Função para gerar número de WhatsApp no formato brasileiro (91) 9xxxx-xxxx
+    function gerarWhatsApp() {
+      let whatsapp;
+      let tentativas = 0;
+      const maxTentativas = 100; // Evitar loop infinito
+      
+      do {
+        // Selecionar um prefixo válido aleatoriamente
+        const prefixo = prefixosValidos[Math.floor(Math.random() * prefixosValidos.length)];
+        
+        // Gerar os 4 primeiros dígitos (após o 9)
+        const primeirosDigitos = Math.floor(1000 + Math.random() * 9000).toString();
+        
+        // Gerar os 4 últimos dígitos
+        const ultimosDigitos = Math.floor(1000 + Math.random() * 9000).toString();
+        
+        // Formatar o número
+        whatsapp = `(91) 9${prefixo}${primeirosDigitos.substring(0, 2)}-${ultimosDigitos}`;
+        
+        tentativas++;
+        
+        // Prevenir loop infinito caso haja muitos números gerados
+        if (tentativas > maxTentativas) {
+          break;
+        }
+      } while (whatsappsUsados.has(whatsapp));
+      
+      whatsappsUsados.add(whatsapp);
+      return whatsapp;
+    }
+
+    // Função para validar se o termo pesquisado é um modelo de carro
+    // MODIFICAÇÃO: Remover a validação para aceitar qualquer pesquisa
+    function validarTermoPesquisa(termo) {
+      // Aceitar qualquer termo de pesquisa
+      return true;
+    }
+
+    // Função para gerar email fictício baseado no nome
+    function gerarEmail(nome) {
+      // Remover acentos e caracteres especiais
+      const nomeSemAcentos = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      
+      // Separar primeiro e último nome
+      const partesNome = nomeSemAcentos.toLowerCase().split(" ");
+      const primeiroNome = partesNome[0];
+      const ultimoNome = partesNome[partesNome.length - 1];
+      
+      // Gerar email no formato primeiro.ultimo@domínio.com
+      const dominio = dominios[Math.floor(Math.random() * dominios.length)];
+      return `${primeiroNome}.${ultimoNome}@${dominio}`;
+    }
+
+    // Função para carregar leads de uma marca específica
+    function loadLeads(marca) {
+      // Limpar nomes e whatsapps usados para permitir repetição entre diferentes pesquisas
+      nomesUsados.clear();
+      whatsappsUsados.clear();
+      
+      // Simular tempo de carregamento
+      document.getElementById('leads').innerHTML = `
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Buscando compradores para ${marca}...</p>
+        </div>
+      `;
+      
+      // Mostrar botões de ação
+      document.getElementById('actionButtons').style.display = 'flex';
+      
+      // Simular tempo de carregamento
+      setTimeout(() => {
+        // Gerar leads fictícios
+        leadsAtuais = [];
+        const qtdLeads = Math.floor(Math.random() * 6) + 10; // Entre 10 e 15 leads
+        
+        for (let i = 0; i < qtdLeads; i++) {
+          // Garantir nomes únicos
+          let nome;
+          do {
+            nome = nomes[Math.floor(Math.random() * nomes.length)];
+          } while (nomesUsados.has(nome));
+          
+          nomesUsados.add(nome);
+          
+          // Gerar score aleatório (apenas acima de 800)
+          const score = Math.floor(Math.random() * 200) + 801; // Entre 801 e 1000
+          
+          // Definir renda (média ou alta)
+          const renda = Math.random() > 0.4 ? "alta" : "média";
+          
+          // Selecionar um modelo aleatório da marca
+          const modelosDaMarca = modelos[marca];
+          const modelo = modelosDaMarca[Math.floor(Math.random() * modelosDaMarca.length)];
+          
+          leadsAtuais.push({
+            nome: nome,
+            telefone: gerarWhatsApp(),
+            email: gerarEmail(nome),
+            cidade: cidades[Math.floor(Math.random() * cidades.length)],
+            interesse: `${marca} ${modelo}`,
+            fonte: fontes[Math.floor(Math.random() * fontes.length)],
+            score: score,
+            renda: renda
+          });
+        }
+        
+        // Ordenar por score (maior primeiro)
+        leadsAtuais.sort((a, b) => b.score - a.score);
+        
+        // Exibir resultados
+        exibirLeads(leadsAtuais);
+        
+        // Atualizar contador
+        document.getElementById('resultsCount').textContent = `${leadsAtuais.length} compradores encontrados`;
+        
+      }, 1500);
+    }
+
+    // Função para exibir os leads na tela
+    function exibirLeads(leads) {
+      const leadsContainer = document.getElementById('leads');
+      
+      if (leads.length === 0) {
+        leadsContainer.innerHTML = `
+          <div class="loading-spinner">
+            <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #ff5555; margin-bottom: 20px;"></i>
+            <p>Nenhum comprador encontrado para esta pesquisa.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      let leadsHTML = '';
+      
+      leads.forEach(lead => {
+        // Determinar classe da fonte para estilização
+        const fonteClass = `source-${lead.fonte.toLowerCase()}`;
+        
+        leadsHTML += `
+          <div class="lead-card fade-in">
+            <div class="lead-info">
+              <div class="lead-field">
+                <i class="fas fa-user"></i>
+                <span>${lead.nome}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-phone"></i>
+                <span>${lead.telefone}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-envelope"></i>
+                <span>${lead.email}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>${lead.cidade}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-car"></i>
+                <span>${lead.interesse}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-tag"></i>
+                <span>${lead.fonte}</span>
+                <span class="source-badge ${fonteClass}">${lead.fonte}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-chart-line"></i>
+                <span>Score: ${lead.score}</span>
+                <span class="score-badge">${lead.score > 900 ? 'Excelente' : (lead.score > 850 ? 'Bom' : 'Regular')}</span>
+              </div>
+              <div class="lead-field">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Renda: ${lead.renda}</span>
+                <span class="income-badge ${lead.renda === 'alta' ? 'income-high' : ''}">${lead.renda}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      leadsContainer.innerHTML = leadsHTML;
+    }
+
+    // Função para pesquisar carro pelo input de texto
+    function pesquisarCarro() {
+      const termo = document.getElementById('searchInput').value.trim();
+      
+      if (termo === '') {
+        alert('Por favor, digite um modelo de carro para pesquisar.');
+        return;
+      }
+      
+      // Validar o termo de pesquisa
+      if (!validarTermoPesquisa(termo)) {
+        alert('Por favor, digite um modelo de carro válido. Ex: Gol 1.0 2015');
+        return;
+      }
+      
+      // Limpar nomes e whatsapps usados para permitir repetição entre diferentes pesquisas
+      nomesUsados.clear();
+      whatsappsUsados.clear();
+      
+      // Simular tempo de carregamento
+      document.getElementById('leads').innerHTML = `
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Buscando compradores para ${termo}...</p>
+        </div>
+      `;
+      
+      // Mostrar botões de ação
+      document.getElementById('actionButtons').style.display = 'flex';
+      
+      // Simular tempo de carregamento
+      setTimeout(() => {
+        // Gerar leads fictícios
+        leadsAtuais = [];
+        const qtdLeads = Math.floor(Math.random() * 6) + 5; // Entre 5 e 10 leads
+        
+        for (let i = 0; i < qtdLeads; i++) {
+          // Garantir nomes únicos
+          let nome;
+          do {
+            nome = nomes[Math.floor(Math.random() * nomes.length)];
+          } while (nomesUsados.has(nome));
+          
+          nomesUsados.add(nome);
+          
+          // Gerar score aleatório (apenas acima de 800)
+          const score = Math.floor(Math.random() * 200) + 801; // Entre 801 e 1000
+          
+          // Definir renda (média ou alta)
+          const renda = Math.random() > 0.4 ? "alta" : "média";
+          
+          leadsAtuais.push({
+            nome: nome,
+            telefone: gerarWhatsApp(),
+            email: gerarEmail(nome),
+            cidade: cidades[Math.floor(Math.random() * cidades.length)],
+            interesse: termo,
+            fonte: fontes[Math.floor(Math.random() * fontes.length)],
+            score: score,
+            renda: renda
+          });
+        }
+        
+        // Ordenar por score (maior primeiro)
+        leadsAtuais.sort((a, b) => b.score - a.score);
+        
+        // Exibir resultados
+        exibirLeads(leadsAtuais);
+        
+        // Atualizar contador
+        document.getElementById('resultsCount').textContent = `${leadsAtuais.length} compradores encontrados`;
+        
+      }, 1500);
+    }
+
+    // Função para limpar as pesquisas
+    function limparPesquisas() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('leads').innerHTML = `
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Selecione uma marca ou pesquise um carro para ver compradores...</p>
+        </div>
+      `;
+      document.getElementById('resultsCount').textContent = '';
+      document.getElementById('actionButtons').style.display = 'none';
+      leadsAtuais = [];
+    }
+
+    // Função para exportar emails (simulação)
+    function exportarEmails() {
+      if (leadsAtuais.length === 0) {
+        alert('Não há emails para exportar.');
+        return;
+      }
+      
+      const emails = leadsAtuais.map(lead => lead.email).join(', ');
+      
+      // Simular download de arquivo
+      const blob = new Blob([emails], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'emails_leads.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      alert(`Exportados ${leadsAtuais.length} emails com sucesso!`);
+    }
+
+    // Inicializar o ticker de leads
+    function inicializarTicker() {
+      const tickerContent = document.getElementById('topLeads');
+      let tickerHTML = '';
+      
+      // Gerar 15 itens de ticker
+      for (let i = 0; i < 15; i++) {
+        const nome = nomes[Math.floor(Math.random() * nomes.length)];
+        const marca = marcas[Math.floor(Math.random() * marcas.length)];
+        const modelosMarca = modelos[marca];
+        const modelo = modelosMarca[Math.floor(Math.random() * modelosMarca.length)];
+        
+        tickerHTML += `
+          <div class="ticker-item">
+            <i class="fas fa-bolt"></i>
+            <span>${nome} procurou ${marca} ${modelo}</span>
+          </div>
+        `;
+      }
+      
+      tickerContent.innerHTML = tickerHTML + tickerHTML; // Duplicar para animação contínua
+    }
+
+    // Inicializar a página
+    window.onload = function() {
+      inicializarTicker();
+    };
+  </script>
+</body>
+</html>
